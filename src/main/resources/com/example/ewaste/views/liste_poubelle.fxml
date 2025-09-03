@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.ewaste.Controllers.ListePoubelleController"
+            prefHeight="700.0" prefWidth="1200.0"
+            stylesheets="@../style/style.css">
+
+    <BorderPane prefHeight="700.0" prefWidth="1200.0" styleClass="container1">
+
+        <left>
+            <VBox spacing="15" styleClass="sidebar" prefWidth="300">
+                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="sidebar-header">
+                    <FontAwesomeIconView glyphName="TRASH_ALT" glyphSize="24" styleClass="header-icon"/>
+                    <Label text="Gestion des Poubelles" styleClass="header-title"/>
+                </HBox>
+
+                <!-- Menu principal -->
+                <VBox spacing="8" styleClass="menu-container">
+                    <Button text="Ajouter" styleClass="menu-btn" onAction="#handleAdd">
+                        <graphic>
+                            <FontAwesomeIconView glyphName="PLUS_CIRCLE" glyphSize="16"/>
+                        </graphic>
+                    </Button>
+
+                    <Button text="Modifier" styleClass="menu-btn" onAction="#handleEdit">
+                        <graphic>
+                            <FontAwesomeIconView glyphName="EDIT" glyphSize="16"/>
+                        </graphic>
+                    </Button>
+
+                    <Button text="Historique Poubelle" styleClass="menu-btn" onAction="#handleHistorique">
+                        <graphic>
+                            <FontAwesomeIconView glyphName="HISTORY" glyphSize="16"/>
+                        </graphic>
+                    </Button>
+                </VBox>
+
+                <!-- Séparateur stylisé -->
+                <Separator styleClass="fancy-separator"/>
+
+                <!-- Contrôle du thème -->
+                <HBox spacing="15" alignment="CENTER_LEFT" styleClass="theme-control">
+                    <Label text="Apparence :" styleClass="theme-label"/>
+                    <ToggleButton fx:id="themeToggle" styleClass="theme-toggle"/>
+                </HBox>
+            </VBox>
+        </left>
+
+        <center>
+            <VBox spacing="15" styleClass="content">
+                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="list-header">
+                    <TextField fx:id="searchField" promptText="Rechercher..." styleClass="task-name"/>                    
+                    <ComboBox fx:id="sortComboBox" promptText="Trier par" styleClass="status-inprogress">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <String fx:value="ID"/>
+                                <String fx:value="Date"/>
+                                <String fx:value="Niveau"/>
+                                <String fx:value="État"/>
+                                <String fx:value="Hauteur"/>
+                                <String fx:value="Revenu"/>
+                                <String fx:value="Centre"/>
+                                <String fx:value="Position"/>
+                            </FXCollections>
+                        </items>
+                    </ComboBox>
+                </HBox>
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label fx:id="statusLabel" styleClass="status-label" text="" wrapText="true"/>
+                </HBox>
+
+                <!-- Liste des poubelles -->
+                <ListView fx:id="listPoubelles" styleClass="task-list" VBox.vgrow="ALWAYS"/>
+
+                <!-- Pagination -->
+                <Pagination fx:id="pagination" styleClass="pagination"/>
+            </VBox>
+        </center>
+    </BorderPane>
+</AnchorPane>
